@@ -1,20 +1,45 @@
 package dojo.supermarket.model;
 
-public class ProductQuantity {
+/**
+ * Represents a product and its quantity.
+ */
+public final class ProductQuantity {
 
+    /**
+     * The product.
+     */
     private final Product product;
+    /**
+     * The quantity of the product.
+     */
     private final double quantity;
 
-    public ProductQuantity(Product product, double weight) {
-        this.product = product;
-        this.quantity = weight;
+    /**
+     * Creates a new ProductQuantity.
+     *
+     * @param theProduct the product
+     * @param theQuantity the quantity of the product
+     */
+    public ProductQuantity(final Product theProduct, final double theQuantity) {
+        this.product = theProduct;
+        this.quantity = theQuantity;
     }
 
+    /**
+     * Returns the product.
+     *
+     * @return the product
+     */
     public Product getProduct() {
-        return product;
+        return this.product;
     }
 
+    /**
+     * Returns the quantity of the product.
+     *
+     * @return the quantity
+     */
     public double getQuantity() {
-        return quantity;
+        return this.quantity;
     }
 }

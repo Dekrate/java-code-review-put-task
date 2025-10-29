@@ -2,49 +2,101 @@ package dojo.supermarket.model;
 
 import java.util.Objects;
 
-public class ReceiptItem {
+/**
+ * Represents an item on a receipt.
+ */
+public final class ReceiptItem {
 
+    /**
+     * The product.
+     */
     private final Product product;
+    /**
+     * The unit price of the product.
+     */
     private final double price;
+    /**
+     * The total price for this item.
+     */
     private final double totalPrice;
+    /**
+     * The quantity of the product.
+     */
     private final double quantity;
 
-    ReceiptItem(Product p, double quantity, double price, double totalPrice) {
+    /**
+     * Creates a new ReceiptItem.
+     *
+     * @param p          the product
+     * @param theQuantity   the quantity of the product
+     * @param thePrice      the unit price of the product
+     * @param theTotalPrice the total price for this item
+     */
+    ReceiptItem(
+            final Product p,
+            final double theQuantity,
+            final double thePrice,
+            final double theTotalPrice) {
         this.product = p;
-        this.quantity = quantity;
-        this.price = price;
-        this.totalPrice = totalPrice;
+        this.quantity = theQuantity;
+        this.price = thePrice;
+        this.totalPrice = theTotalPrice;
     }
 
+    /**
+     * Returns the unit price of the product.
+     *
+     * @return the unit price
+     */
     public double getPrice() {
-        return price;
+        return this.price;
     }
 
+    /**
+     * Returns the product.
+     *
+     * @return the product
+     */
     public Product getProduct() {
-        return product;
+        return this.product;
     }
 
+    /**
+     * Returns the quantity of the product.
+     *
+     * @return the quantity
+     */
     public double getQuantity() {
-        return quantity;
+        return this.quantity;
     }
 
+    /**
+     * Returns the total price for this item.
+     *
+     * @return the total price
+     */
     public double getTotalPrice() {
-        return totalPrice;
+        return this.totalPrice;
     }
 
     @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof ReceiptItem)) return false;
-        ReceiptItem that = (ReceiptItem) o;
-        return Double.compare(that.price, price) == 0 &&
-                Double.compare(that.totalPrice, totalPrice) == 0 &&
-                Double.compare(that.quantity, quantity) == 0 &&
-                Objects.equals(product, that.product);
+    public boolean equals(final Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof ReceiptItem)) {
+            return false;
+        }
+        final ReceiptItem that = (ReceiptItem) o;
+        return Double.compare(that.price, this.price) == 0
+                && Double.compare(that.totalPrice, this.totalPrice) == 0
+                && Double.compare(that.quantity, this.quantity) == 0
+                && Objects.equals(this.product, that.product);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(product, price, totalPrice, quantity);
+        return Objects.hash(
+                this.product, this.price, this.totalPrice, this.quantity);
     }
 }
